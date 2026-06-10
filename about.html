@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How PactSign works — the templates, the clauses & the disclaimer</title>
+<meta name="description" content="How PactSign builds a freelance or agency contract entirely in your browser: the three templates, the conditional clauses, how export works, the privacy guarantee, and why a lawyer should still review it.">
+<link rel="canonical" href="https://dukotah.github.io/pactsign/about.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PactSign">
+<meta property="og:title" content="How PactSign works — templates, clauses & the disclaimer">
+<meta property="og:description" content="The three contract templates, the conditional clauses, export formats, and the in-your-browser privacy guarantee — plus why a lawyer should still review the result.">
+<meta property="og:url" content="https://dukotah.github.io/pactsign/about.html">
+<meta property="og:image" content="https://dukotah.github.io/pactsign/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How PactSign works — templates, clauses & the disclaimer","description":"How PactSign generates freelance and agency contracts entirely in your browser: the three templates, the conditional clauses, export formats, the privacy guarantee, and why a lawyer should still review the result.","author":{"@type":"Organization","name":"Copper Bay Labs","url":"https://copperbaytech.com"},"publisher":{"@type":"Organization","name":"Copper Bay Labs","url":"https://copperbaytech.com"},"mainEntityOfPage":"https://dukotah.github.io/pactsign/about.html"}
+</script>
+<link rel="stylesheet" href="styles.css?v=1">
+<style>
+  .tbl-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  table.detect{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px;min-width:560px}
+  table.detect th,table.detect td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  table.detect thead th{font-family:"Hanken Grotesk",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-2);background:var(--paper)}
+  table.detect tbody tr:last-child td{border-bottom:none}
+  table.detect code{font-family:var(--mono);font-size:13px;background:var(--line-2);padding:2px 6px;border-radius:5px;color:#2c2f36;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="masthead" role="banner">
+  <div class="wrap hdr-bar">
+    <a class="brand" href="./" aria-label="PactSign — go to homepage">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M16 6 H38 L50 18 V56 a2 2 0 0 1 -2 2 H16 a2 2 0 0 1 -2 -2 V8 a2 2 0 0 1 2 -2 Z" fill="#13525a"/>
+        <path d="M38 6 L50 18 H40 a2 2 0 0 1 -2 -2 Z" fill="#bf6b3c"/>
+        <rect x="21" y="26" width="22" height="3" rx="1.5" fill="#faf8f4"/>
+        <rect x="21" y="33" width="22" height="3" rx="1.5" fill="#faf8f4"/>
+        <path d="M21 46 C26 40 28 50 33 45 C36 42 38 47 43 43" fill="none" stroke="#bf6b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark">PactSign</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="about.html" aria-current="page">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="doc">
+  <div class="wrap narrow">
+    <p class="eyebrow" style="text-align:left">How it works</p>
+    <h1>How PactSign works</h1>
+    <p class="lede">PactSign turns a short form into a clean, structured contract — a Services Agreement, a Monthly Retainer, or a Mutual NDA — and it does the whole job in your browser. This page explains what each template contains, how the clauses adapt to your answers, how export works, and — importantly — why you should still have a lawyer review the result.</p>
+
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#privacy">Privacy guarantee</a></li>
+      <li><a href="#types">The three templates</a></li>
+      <li><a href="#clauses">Conditional clauses</a></li>
+      <li><a href="#export">Copy &amp; export</a></li>
+      <li><a href="#disclaimer">Not legal advice</a></li>
+      <li><a href="#next">Sign it &amp; what's next</a></li>
+    </ul>
+
+    <h2 id="privacy">The privacy guarantee: nothing leaves your browser</h2>
+    <p>PactSign has <strong>no backend.</strong> When you fill the form, every value — party names, addresses, scope, fees — stays on your machine. The contract is assembled in JavaScript, locally, in the same tab you're looking at.</p>
+    <ul>
+      <li><strong>No uploads.</strong> What you type is never POSTed, beaconed, or sent to any server — ours or anyone else's.</li>
+      <li><strong>No storage.</strong> Nothing is written to a database, a log, local storage, or analytics. Close or reload the tab and the draft is gone.</li>
+      <li><strong>It works offline.</strong> Load the page once, disconnect from the internet, and the generator still runs. That's the simplest proof there's nothing to upload to.</li>
+    </ul>
+    <div class="callout">
+      <strong>Verify it yourself.</strong> Open your browser's developer tools, switch to the Network tab, and build a contract. You won't see a request carrying your input — because there isn't one. The only network activity is loading the page, its stylesheet, the script, and the web fonts.
+    </div>
+
+    <h2 id="types">The three templates</h2>
+    <p>Pick the agreement that matches your engagement. Each is written in plain, professional language and built around the terms freelancers and agencies most often get burned without.</p>
+    <div class="tbl-wrap">
+      <table class="detect">
+        <thead>
+          <tr><th scope="col">Template</th><th scope="col">Use it when</th><th scope="col">Key terms</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Independent Services Agreement</strong></td><td>One-off or project work with a defined deliverable.</td><td>Scope, total fee, deposit %, IP transfer, term &amp; termination.</td></tr>
+          <tr><td><strong>Monthly Retainer</strong></td><td>Ongoing work billed on a recurring monthly basis.</td><td>Monthly fee, scope per period, month-to-month term, notice period.</td></tr>
+          <tr><td><strong>Mutual NDA</strong></td><td>Both sides will share confidential information before a deal.</td><td>Mutual confidentiality, standard exclusions, survival period, remedies.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="clauses">Conditional clauses</h2>
+    <p>PactSign doesn't just drop your text into a fixed template — the clauses change based on the type you pick and the toggles you set:</p>
+    <h3>The form adapts to the type</h3>
+    <p>Choose <em>Monthly Retainer</em> and the fee field becomes a monthly figure, the deposit field disappears, and the term clause switches to month-to-month. Choose <em>Mutual NDA</em> and the fee, scope, and IP sections drop away entirely, replaced by purpose, definition, exclusions, and return-of-materials clauses written for two-way disclosure.</p>
+    <h3>Optional protections you control</h3>
+    <p>For service and retainer agreements you can toggle individual clauses on or off, and they renumber automatically:</p>
+    <ul>
+      <li><strong>IP ownership</strong> — final deliverables transfer to the client on full payment; you keep pre-existing tools and portfolio rights.</li>
+      <li><strong>Confidentiality</strong> — each side protects the other's non-public information.</li>
+      <li><strong>Independent contractor status</strong> — makes clear there's no employment relationship.</li>
+      <li><strong>Limitation of liability</strong> — caps each party's liability at the fees paid.</li>
+      <li><strong>Late-payment clause</strong> — adds interest on overdue invoices and a right to pause work.</li>
+    </ul>
+    <h3>Smart payment language</h3>
+    <p>The fees clause rewrites itself from your inputs: a deposit percentage produces a deposit-then-balance structure, 100% produces payment-in-advance, and the net-terms selector flows into the wording (for example, "due within 14 days of the invoice date (Net 14)").</p>
+
+    <h2 id="export">Copy &amp; export</h2>
+    <p>Once the preview looks right, take the contract with you in whatever form you need:</p>
+    <ul>
+      <li><strong>Copy HTML</strong> — copies styled markup to your clipboard, ready to paste into an email or document editor.</li>
+      <li><strong>Download <code class="inline">.html</code></strong> — a self-contained, styled file you can open in any browser or convert to PDF.</li>
+      <li><strong>Download <code class="inline">.md</code></strong> — clean Markdown for your repo, wiki, or a Markdown-aware editor.</li>
+      <li><strong>Download <code class="inline">.txt</code></strong> — word-wrapped plain text for maximum compatibility.</li>
+      <li><strong>Print</strong> — produces a clean, print-ready page; choose "Save as PDF" in the dialog to get a PDF.</li>
+    </ul>
+    <p>Every exported format carries the same content from a single source, so they never drift out of sync — and every one includes the disclaimer below and a signature block for each party.</p>
+
+    <h2 id="disclaimer">This is a template — not legal advice</h2>
+    <div class="callout warn-callout">
+      <strong>Important:</strong> PactSign is a drafting tool, <strong>not a law firm and not legal advice.</strong> The documents it generates are general templates that do not account for your jurisdiction, industry, or the specifics of your deal.
+    </div>
+    <p>Contract law varies enormously by location and situation. A clause that's standard in one place can be unenforceable in another; some engagements need terms a generic template simply can't anticipate. PactSign gives you a strong, organized starting point — but the last step is a human one.</p>
+    <p><strong>Have a qualified lawyer review the contract before you sign or send it</strong>, especially for high-value, long-term, or unusual engagements. Every document PactSign produces says exactly this, right at the top, so neither party is misled about what it is.</p>
+
+    <h2 id="next">Signing it, and what's next</h2>
+    <p>Each generated contract ends with a signature block for both parties. For now, you sign it the way you already do: print and sign by hand, or drop the exported file into the e-signature tool you use.</p>
+    <div class="callout">
+      <strong>Coming soon:</strong> a built-in <strong>send-for-signature</strong> flow with a tamper-evident audit trail and a signed-document archive — so you can go from draft to fully executed contract without leaving PactSign. That's the paid tier we're building on top of this free generator.
+    </div>
+    <p>And if you're standing up a website to win clients, you probably need a privacy policy and terms of service too. Our companion tool <a href="https://dukotah.github.io/complykit/" target="_blank" rel="noopener noreferrer">ComplyKit</a> generates those the same way — same studio, same browser-only approach, also free.</p>
+
+    <p style="margin-top:30px"><a class="btn primary" href="./">Generate a contract now</a></p>
+  </div>
+</article>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="wrap foot">
+    <div>
+      <a class="brand small" href="./" aria-label="PactSign — homepage">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M16 6 H38 L50 18 V56 a2 2 0 0 1 -2 2 H16 a2 2 0 0 1 -2 -2 V8 a2 2 0 0 1 2 -2 Z" fill="#cbd2da"/>
+          <path d="M38 6 L50 18 H40 a2 2 0 0 1 -2 -2 Z" fill="#bf6b3c"/>
+          <path d="M21 46 C26 40 28 50 33 45 C36 42 38 47 43 43" fill="none" stroke="#bf6b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">PactSign</span>
+      </a>
+      <p class="fine">PactSign generates templates, not legal advice. Have a lawyer review any contract before signing.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <a href="about.html">How it works</a>
+      <a href="https://dukotah.github.io/complykit/" target="_blank" rel="noopener noreferrer">ComplyKit</a>
+      <a href="https://dukotah.github.io/shipsafe/" target="_blank" rel="noopener noreferrer">ShipSafe</a>
+      <a href="https://dukotah.github.io/leakcheck/" target="_blank" rel="noopener noreferrer">LeakCheck</a>
+      <a href="https://dukotah.github.io/exposurecheck/" target="_blank" rel="noopener noreferrer">ExposureCheck</a>
+      <a href="https://dukotah.github.io/depcheck/" target="_blank" rel="noopener noreferrer">DepCheck</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="madeby">A <a href="https://copperbaytech.com" target="_blank" rel="noopener noreferrer">Copper Bay Labs</a> product. Templates only — not a law firm and not legal advice.</p>
+  </div>
+</footer>
+</body>
+</html>

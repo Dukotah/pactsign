@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PactSign — free freelance & agency contract generator</title>
+<meta name="description" content="Generate a clean freelance or agency contract in minutes — Independent Services Agreement, Monthly Retainer, or Mutual NDA. Fill a simple form, get a live preview, and download as HTML, Markdown, or text. Free, no signup, runs in your browser.">
+<link rel="canonical" href="https://dukotah.github.io/pactsign/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PactSign">
+<meta property="og:title" content="PactSign — free freelance & agency contract generator">
+<meta property="og:description" content="Pick a contract type, fill a short form, and get a clean, downloadable freelance or agency contract — Services Agreement, Retainer, or Mutual NDA. Runs entirely in your browser.">
+<meta property="og:url" content="https://dukotah.github.io/pactsign/">
+<meta property="og:image" content="https://dukotah.github.io/pactsign/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PactSign","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side contract generator for freelancers and agencies. Creates an Independent Services Agreement, Monthly Retainer, or Mutual NDA from a short form, with live preview and HTML/Markdown/text export.","publisher":{"@type":"Organization","name":"Copper Bay Labs","url":"https://copperbaytech.com"}}
+</script>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="masthead" role="banner">
+  <div class="wrap hdr-bar">
+    <a class="brand" href="./" aria-label="PactSign — go to homepage">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M16 6 H38 L50 18 V56 a2 2 0 0 1 -2 2 H16 a2 2 0 0 1 -2 -2 V8 a2 2 0 0 1 2 -2 Z" fill="#13525a"/>
+        <path d="M38 6 L50 18 H40 a2 2 0 0 1 -2 -2 Z" fill="#bf6b3c"/>
+        <rect x="21" y="26" width="22" height="3" rx="1.5" fill="#faf8f4"/>
+        <rect x="21" y="33" width="22" height="3" rx="1.5" fill="#faf8f4"/>
+        <path d="M21 46 C26 40 28 50 33 45 C36 42 38 47 43 43" fill="none" stroke="#bf6b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark">PactSign</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="about.html">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Freelance &amp; agency contract generator</p>
+      <h1>Get a clean contract in minutes — not a blank Google Doc.</h1>
+      <p class="lede">Pick a contract type, fill a short form, and PactSign builds a tidy, ready-to-send <strong>Services Agreement, Retainer, or Mutual NDA</strong> — with scope, payment terms, IP, and confidentiality handled. Free, no signup, and it all runs in your browser.</p>
+      <p class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span><strong>100% in your browser.</strong> Nothing you type is uploaded, logged, or stored.</span>
+      </p>
+      <p class="disclaimer-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <span><strong>This is a template, not legal advice.</strong> PactSign helps you draft a starting point. Have a qualified lawyer review any contract before you sign or send it — laws vary by region and situation.</span>
+      </p>
+    </div>
+  </section>
+
+  <div id="ps-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <section class="builder">
+    <div class="wrap wide">
+      <div class="builder-grid">
+
+        <!-- ============ FORM COLUMN ============ -->
+        <form id="contract-form" class="form-panel" novalidate aria-label="Contract details">
+          <div class="form-scroll">
+
+            <fieldset class="fset">
+              <legend>1. Contract type</legend>
+              <p class="fset-hint">Choose the agreement that fits your engagement. The clauses below adapt to your choice.</p>
+              <div class="type-select" role="radiogroup" aria-label="Contract type">
+                <label class="type-option">
+                  <input type="radio" name="ctype" value="services" checked>
+                  <span class="to-mark" aria-hidden="true"></span>
+                  <span class="to-body">
+                    <h3>Independent Services Agreement</h3>
+                    <p>One-off or project work. Scope, deliverables, fees, and IP for a defined engagement.</p>
+                  </span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="ctype" value="retainer">
+                  <span class="to-mark" aria-hidden="true"></span>
+                  <span class="to-body">
+                    <h3>Monthly Retainer</h3>
+                    <p>Ongoing work billed monthly. Recurring fee, included hours, and rollover terms.</p>
+                  </span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="ctype" value="nda">
+                  <span class="to-mark" aria-hidden="true"></span>
+                  <span class="to-body">
+                    <h3>Mutual NDA</h3>
+                    <p>Both sides share confidential information. Protects each party's secrets before a deal.</p>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="fset">
+              <legend>2. The parties</legend>
+              <p class="fset-hint" id="parties-hint">You're the provider; your client is the other party.</p>
+              <div class="field">
+                <label for="f-prov-name" id="lbl-prov">Your name or business</label>
+                <input type="text" id="f-prov-name" autocomplete="organization" placeholder="e.g. Jordan Rivera Design LLC">
+              </div>
+              <div class="field">
+                <label for="f-prov-addr">Your address <span class="opt">(optional)</span></label>
+                <textarea id="f-prov-addr" placeholder="Street, city, region, postal code"></textarea>
+              </div>
+              <div class="field">
+                <label for="f-client-name" id="lbl-client">Client name or business</label>
+                <input type="text" id="f-client-name" autocomplete="off" placeholder="e.g. Northwind Coffee Co.">
+              </div>
+              <div class="field">
+                <label for="f-client-addr">Client address <span class="opt">(optional)</span></label>
+                <textarea id="f-client-addr" placeholder="Street, city, region, postal code"></textarea>
+              </div>
+              <div class="field">
+                <label for="f-date">Effective date</label>
+                <input type="date" id="f-date">
+                <p class="hint">The date the agreement takes effect.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="fset" id="fs-scope">
+              <legend id="leg-scope">3. Scope of work</legend>
+              <p class="fset-hint" id="scope-hint">Describe what's being delivered. Be specific — this is the heart of the contract.</p>
+              <div class="field">
+                <label for="f-scope" id="lbl-scope">Description of services / deliverables</label>
+                <textarea id="f-scope" placeholder="e.g. Design and build a 5-page marketing website, including responsive layout, a contact form, and basic on-page SEO. Two rounds of revisions included."></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="fset" id="fs-fees">
+              <legend id="leg-fees">4. Fees &amp; payment</legend>
+              <p class="fset-hint">How and when you get paid.</p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-currency">Currency</label>
+                  <select id="f-currency">
+                    <option value="USD" data-symbol="$">USD ($)</option>
+                    <option value="EUR" data-symbol="&euro;">EUR (€)</option>
+                    <option value="GBP" data-symbol="&pound;">GBP (£)</option>
+                    <option value="CAD" data-symbol="$">CAD ($)</option>
+                    <option value="AUD" data-symbol="$">AUD ($)</option>
+                    <option value="NZD" data-symbol="$">NZD ($)</option>
+                    <option value="other" data-symbol="">Other</option>
+                  </select>
+                </div>
+                <div class="field" id="fld-fee">
+                  <label for="f-fee" id="lbl-fee">Project fee</label>
+                  <input type="number" id="f-fee" min="0" step="any" inputmode="decimal" placeholder="3500">
+                </div>
+              </div>
+              <div class="field" id="fld-deposit">
+                <label for="f-deposit">Upfront deposit <span class="opt">(% of total)</span></label>
+                <input type="number" id="f-deposit" min="0" max="100" step="1" inputmode="numeric" placeholder="50">
+                <p class="hint">Leave blank or 0 for no deposit. The balance is invoiced on completion.</p>
+              </div>
+              <div class="field">
+                <label for="f-net">Payment terms</label>
+                <select id="f-net">
+                  <option value="0">Due on receipt</option>
+                  <option value="7">Net 7 days</option>
+                  <option value="14" selected>Net 14 days</option>
+                  <option value="15">Net 15 days</option>
+                  <option value="30">Net 30 days</option>
+                  <option value="45">Net 45 days</option>
+                  <option value="60">Net 60 days</option>
+                </select>
+              </div>
+              <div class="check-row">
+                <input type="checkbox" id="f-latefee" checked>
+                <span class="cr-body">
+                  <label for="f-latefee">Include a late-payment clause</label>
+                  <p>Adds a 1.5% monthly interest charge on overdue invoices and a right to pause work.</p>
+                </span>
+              </div>
+            </fieldset>
+
+            <fieldset class="fset" id="fs-term">
+              <legend id="leg-term">5. Term &amp; termination</legend>
+              <p class="fset-hint">How long it runs and how either side can end it.</p>
+              <div class="field" id="fld-notice">
+                <label for="f-notice">Termination notice period</label>
+                <select id="f-notice">
+                  <option value="7">7 days' written notice</option>
+                  <option value="14" selected>14 days' written notice</option>
+                  <option value="30">30 days' written notice</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset class="fset" id="fs-clauses">
+              <legend>6. Clauses</legend>
+              <p class="fset-hint">Toggle the protections you want included.</p>
+              <div class="check-row" id="cr-ip">
+                <input type="checkbox" id="f-ip" checked>
+                <span class="cr-body">
+                  <label for="f-ip">IP ownership</label>
+                  <p id="ip-hint">Final deliverables transfer to the client on full payment; you keep pre-existing tools and may show the work in your portfolio.</p>
+                </span>
+              </div>
+              <div class="check-row" id="cr-conf">
+                <input type="checkbox" id="f-conf" checked>
+                <span class="cr-body">
+                  <label for="f-conf">Confidentiality</label>
+                  <p>Each side keeps the other's non-public information confidential.</p>
+                </span>
+              </div>
+              <div class="check-row">
+                <input type="checkbox" id="f-indep" checked>
+                <span class="cr-body">
+                  <label for="f-indep">Independent contractor status</label>
+                  <p>Makes clear there's no employment relationship — you handle your own taxes and tools.</p>
+                </span>
+              </div>
+              <div class="check-row">
+                <input type="checkbox" id="f-liability" checked>
+                <span class="cr-body">
+                  <label for="f-liability">Limitation of liability</label>
+                  <p>Caps each party's liability at the fees paid under the agreement.</p>
+                </span>
+              </div>
+            </fieldset>
+
+            <fieldset class="fset" id="fs-law">
+              <legend>7. Governing law</legend>
+              <p class="fset-hint">The region whose laws apply if there's a dispute.</p>
+              <div class="field">
+                <label for="f-law">Governing law / region</label>
+                <input type="text" id="f-law" autocomplete="off" placeholder="e.g. State of California, USA">
+                <p class="hint">Free text — enter the state, province, or country you want named.</p>
+              </div>
+            </fieldset>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="example-btn" class="btn">Fill an example</button>
+            <button type="button" id="reset-btn" class="btn ghost">Reset</button>
+          </div>
+        </form>
+
+        <!-- ============ PREVIEW COLUMN ============ -->
+        <div class="preview-panel">
+          <div class="preview-toolbar" role="toolbar" aria-label="Contract export actions">
+            <span class="pt-label"><span class="live-dot" aria-hidden="true"></span> Live preview</span>
+            <button type="button" class="tb-btn" id="copy-html-btn" data-label="Copy HTML">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="default-text">Copy HTML</span><span class="copied-text">Copied&nbsp;&#10003;</span>
+            </button>
+            <button type="button" class="tb-btn" id="dl-html-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              .html
+            </button>
+            <button type="button" class="tb-btn" id="dl-md-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              .md
+            </button>
+            <button type="button" class="tb-btn" id="dl-txt-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              .txt
+            </button>
+            <button type="button" class="tb-btn" id="print-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+              Print
+            </button>
+          </div>
+          <p class="preview-status" id="preview-status" aria-hidden="true"></p>
+          <div class="paper-frame">
+            <article class="contract" id="contract-preview" aria-label="Contract preview">
+              <!-- app.js renders the live contract here via safe DOM construction -->
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="detect">
+    <div class="wrap">
+      <p class="eyebrow">What's inside</p>
+      <h2 class="detect-title">Three contracts, all the clauses that matter</h2>
+      <p class="detect-sub">Each template is built around the terms freelancers and agencies actually get burned without — scope, payment, IP, and confidentiality — and adapts to the engagement you pick.</p>
+      <ul class="detect-grid">
+        <li class="feature"><span class="feat-icon" aria-hidden="true">SVC</span><div><h3>Services Agreement</h3><p>Defined scope, deliverables, fees, deposit, and IP transfer for project work.</p></div></li>
+        <li class="feature"><span class="feat-icon" aria-hidden="true">RET</span><div><h3>Monthly Retainer</h3><p>A recurring monthly fee with clear renewal and notice terms for ongoing work.</p></div></li>
+        <li class="feature"><span class="feat-icon" aria-hidden="true">NDA</span><div><h3>Mutual NDA</h3><p>Two-way confidentiality with a defined term and standard carve-outs.</p></div></li>
+        <li class="feature"><span class="feat-icon" aria-hidden="true">$</span><div><h3>Payment terms</h3><p>Deposit percentage, net terms, and an optional late-payment interest clause.</p></div></li>
+        <li class="feature"><span class="feat-icon" aria-hidden="true">IP</span><div><h3>IP ownership</h3><p>Deliverables transfer on payment; you keep your tools and portfolio rights.</p></div></li>
+        <li class="feature"><span class="feat-icon" aria-hidden="true">LAW</span><div><h3>Governing law</h3><p>Name the region whose laws apply — your state, province, or country.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="steps-title">Three steps, no account</h2>
+      <ol class="step-grid">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Pick a type</h3>
+          <p>Services Agreement, Monthly Retainer, or Mutual NDA. The form adapts to your choice.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Fill the form</h3>
+          <p>Parties, scope, fees, and the clauses you want. The preview updates as you type — no upload.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Copy or download</h3>
+          <p>Export clean HTML, Markdown, or plain text, then have a lawyer review before signing.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="suite">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The Copper Bay Labs suite</p>
+        <h2>Free, browser-based tools for people who ship</h2>
+        <p>PactSign sits alongside our ship-safety checks. Closing a deal? Pair it with <a href="https://dukotah.github.io/complykit/" target="_blank" rel="noopener noreferrer">ComplyKit</a> to generate the privacy policy and terms your new site needs.</p>
+      </div>
+      <div class="suite-band">
+        <div class="suite-card is-current">
+          <div class="sc-head">
+            <svg class="sc-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M16 6 H38 L50 18 V56 a2 2 0 0 1 -2 2 H16 a2 2 0 0 1 -2 -2 V8 a2 2 0 0 1 2 -2 Z" fill="#13525a"/>
+              <path d="M38 6 L50 18 H40 a2 2 0 0 1 -2 -2 Z" fill="#bf6b3c"/>
+              <path d="M21 46 C26 40 28 50 33 45 C36 42 38 47 43 43" fill="none" stroke="#bf6b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="sc-name">PactSign</span>
+          </div>
+          <p class="sc-desc">Generate a freelance or agency contract in minutes.</p>
+        </div>
+        <a class="suite-card" href="https://dukotah.github.io/complykit/" target="_blank" rel="noopener noreferrer">
+          <div class="sc-head"><span class="sc-name">ComplyKit</span></div>
+          <p class="sc-desc">Generate a privacy policy, terms of service, and cookie notice for your site.</p>
+          <span class="sc-go">Companion tool</span>
+        </a>
+        <a class="suite-card" href="https://dukotah.github.io/shipsafe/" target="_blank" rel="noopener noreferrer">
+          <div class="sc-head"><span class="sc-name">ShipSafe</span></div>
+          <p class="sc-desc">Will you get sued? Checks your site for ADA accessibility and privacy-law exposure.</p>
+          <span class="sc-go">Open ShipSafe</span>
+        </a>
+        <a class="suite-card" href="https://dukotah.github.io/leakcheck/" target="_blank" rel="noopener noreferrer">
+          <div class="sc-head"><span class="sc-name">LeakCheck</span></div>
+          <p class="sc-desc">Did you leak a secret? Finds exposed API keys and tokens in your code.</p>
+          <span class="sc-go">Open LeakCheck</span>
+        </a>
+        <a class="suite-card" href="https://dukotah.github.io/exposurecheck/" target="_blank" rel="noopener noreferrer">
+          <div class="sc-head"><span class="sc-name">ExposureCheck</span></div>
+          <p class="sc-desc">Is your live site leaking? Scans a URL for exposed files and headers.</p>
+          <span class="sc-go">Open ExposureCheck</span>
+        </a>
+        <a class="suite-card" href="https://dukotah.github.io/depcheck/" target="_blank" rel="noopener noreferrer">
+          <div class="sc-head"><span class="sc-name">DepCheck</span></div>
+          <p class="sc-desc">Are your dependencies risky? Flags vulnerable and abandoned npm packages.</p>
+          <span class="sc-go">Open DepCheck</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="faq-title">Questions, answered</h2>
+
+      <details>
+        <summary>Is this a substitute for a lawyer?</summary>
+        <p><strong>No.</strong> PactSign generates a clean, sensible <em>template</em> to start from — it is not legal advice and it does not account for your specific jurisdiction, industry rules, or deal. Every contract it produces carries a visible disclaimer. Have a qualified lawyer review the document before you sign or send it, especially for high-value or unusual engagements.</p>
+      </details>
+
+      <details>
+        <summary>Does my information get uploaded anywhere?</summary>
+        <p>No. PactSign runs <strong>entirely in your browser</strong>. The names, addresses, and terms you type are used only to render the preview on this page and to build the files you download. Nothing is sent to a server, logged, or stored. Close the tab and it's gone. Open your browser's Network tab and run it — you won't see your input leave the page.</p>
+      </details>
+
+      <details>
+        <summary>What formats can I export?</summary>
+        <p>You can <strong>copy the contract as HTML</strong> (great for pasting into email or a doc), or download it as a styled <code class="inline">.html</code> file, a <code class="inline">.md</code> Markdown file, or a plain <code class="inline">.txt</code> file. There's also a Print button that produces a clean, print-ready page (use "Save as PDF" in the print dialog to get a PDF).</p>
+      </details>
+
+      <details>
+        <summary>Can both parties actually sign it here?</summary>
+        <p>Not yet — PactSign currently generates the document with signature blocks ready for wet-ink or your existing e-signature tool. A built-in <strong>send-for-signature</strong> flow with a tamper-evident audit trail is the paid tier we're building next. For now, drop the exported file into a tool you already use, or print and sign.</p>
+      </details>
+
+      <details>
+        <summary>I just launched — what else do I need?</summary>
+        <p>If you're putting up a site to land clients, you likely need a <strong>privacy policy and terms of service</strong> too. Our companion tool <a href="https://dukotah.github.io/complykit/" target="_blank" rel="noopener noreferrer">ComplyKit</a> generates those the same way — pick what you need, fill a form, download. Same studio, same approach, also free.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="wrap wide foot">
+    <div>
+      <a class="brand small" href="./" aria-label="PactSign — homepage">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M16 6 H38 L50 18 V56 a2 2 0 0 1 -2 2 H16 a2 2 0 0 1 -2 -2 V8 a2 2 0 0 1 2 -2 Z" fill="#cbd2da"/>
+          <path d="M38 6 L50 18 H40 a2 2 0 0 1 -2 -2 Z" fill="#bf6b3c"/>
+          <path d="M21 46 C26 40 28 50 33 45 C36 42 38 47 43 43" fill="none" stroke="#bf6b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">PactSign</span>
+      </a>
+      <p class="fine">PactSign generates templates, not legal advice. Have a lawyer review any contract before signing.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <a href="about.html">How it works</a>
+      <a href="https://dukotah.github.io/complykit/" target="_blank" rel="noopener noreferrer">ComplyKit</a>
+      <a href="https://dukotah.github.io/shipsafe/" target="_blank" rel="noopener noreferrer">ShipSafe</a>
+      <a href="https://dukotah.github.io/leakcheck/" target="_blank" rel="noopener noreferrer">LeakCheck</a>
+      <a href="https://dukotah.github.io/exposurecheck/" target="_blank" rel="noopener noreferrer">ExposureCheck</a>
+      <a href="https://dukotah.github.io/depcheck/" target="_blank" rel="noopener noreferrer">DepCheck</a>
+    </nav>
+  </div>
+  <div class="wrap wide">
+    <p class="madeby">A <a href="https://copperbaytech.com" target="_blank" rel="noopener noreferrer">Copper Bay Labs</a> product. Templates only — not a law firm and not legal advice.</p>
+  </div>
+</footer>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
